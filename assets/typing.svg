@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="52" viewBox="0 0 420 52" role="img" aria-labelledby="title">
+  <title id="title">Building DPExplore</title>
+  <style>
+    .label { fill: #0969da; font: 600 24px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .reveal { width: 264px; animation: typing 5s steps(18, end) infinite; }
+    @keyframes typing {
+      0% { width: 0px; }
+      42%, 96% { width: 264px; }
+      100% { width: 0px; }
+    }
+    @media (prefers-color-scheme: dark) { .label { fill: #58a6ff; } }
+    @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="typing"><rect class="reveal" x="0" y="0" width="264" height="52"/></clipPath>
+  </defs>
+  <g transform="translate(78 0)" clip-path="url(#typing)">
+    <text class="label" x="0" y="34" textLength="264" lengthAdjust="spacingAndGlyphs">Building DPExplore</text>
+  </g>
+</svg>
