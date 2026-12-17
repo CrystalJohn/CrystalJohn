@@ -1,0 +1,57 @@
+name: Profile in Motion
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 4 * * *'
+
+concurrency:
+  group: profile-motion
+  cancel-in-progress: false
+
+jobs:
+  snake:
+    if: github.repository == 'CrystalJohn/CrystalJohn' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: CrystalJohn
+          outputs: |
+            dist/snake.svg?palette=github-light&color_snake=%23800080
+            dist/snake-dark.svg?palette=github-dark&color_snake=%23c084fc
+
+      - name: Publish the two SVGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+          for name in ('snake.svg', 'snake-dark.svg'):
+              p = pathlib.Path('dist') / name
+              svg = p.read_text()
+              assert ET.fromstring(svg).tag.endswith('}svg') and '@keyframes' in svg
+              pos = svg.index('</svg>')
+              p.write_text(svg[:pos] + '<style>@media (prefers-reduced-motion: reduce){svg *{animation:none!important}}</style>' + svg[pos:])
+          PY
+          gh auth setup-git --hostname github.com
+          git init -q -b profile-motion "$RUNNER_TEMP/motion"
+          git -C "$RUNNER_TEMP/motion" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          branch=$(git -C "$RUNNER_TEMP/motion" ls-remote --heads origin refs/heads/profile-motion)
+          if [[ -n "$branch" ]]; then
+            git -C "$RUNNER_TEMP/motion" fetch -q --depth=1 origin refs/heads/profile-motion
+            git -C "$RUNNER_TEMP/motion" checkout -q -B profile-motion FETCH_HEAD
+          fi
+          cp dist/snake.svg dist/snake-dark.svg "$RUNNER_TEMP/motion/"
+          cd "$RUNNER_TEMP/motion"
+          git add -- snake.svg snake-dark.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update contribution snake'
+          git push origin HEAD:refs/heads/profile-motion
