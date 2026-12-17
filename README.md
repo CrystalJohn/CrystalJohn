@@ -17,6 +17,6 @@ I build and refine personal AI coding workflows, reusable engineering harnesses,
 ### Profile in Motion
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CrystalJohn/CrystalJohn/profile-motion/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/CrystalJohn/CrystalJohn/profile-motion/snake.svg" alt="Animated snake tracing CrystalJohn's GitHub contributions">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CrystalJohn/CrystalJohn/profile-motion/snake-2026-dark.svg">
+  <img src="https://raw.githubusercontent.com/CrystalJohn/CrystalJohn/profile-motion/snake-2026.svg" alt="Animated snake tracing CrystalJohn's 2026 GitHub contributions">
 </picture>
